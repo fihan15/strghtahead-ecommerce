@@ -12,11 +12,9 @@ class User extends Authenticatable implements MustVerifyEmail
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
+    public const MAX_LOGIN_ATTEMPTS = 5;
+    public const LOCKOUT_MINUTES = 15;
+
     protected $fillable = [
         'name',
         'email',
@@ -25,28 +23,30 @@ class User extends Authenticatable implements MustVerifyEmail
         'alamat',
         'kode_distrik',
         'nama_distrik',
+        // login_attempts and locked_until are intentionally excluded to prevent mass assignment
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'locked_until'      => 'datetime',
+            'password'          => 'hashed',
         ];
+    }
+
+    public function isLocked(): bool
+    {
+        return $this->locked_until !== null && $this->locked_until->isFuture();
+    }
+
+    public function remainingAttempts(): int
+    {
+        return max(0, self::MAX_LOGIN_ATTEMPTS - $this->login_attempts);
     }
 }
