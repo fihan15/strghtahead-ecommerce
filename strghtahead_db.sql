@@ -215,7 +215,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (19, '2025_12_17_094854_create_contacts_table', 6),
 (20, '2025_12_20_055618_create_transaction__details_table', 7),
 (21, '2025_10_19_084115_create_transactions_table', 8),
-(22, '2025_12_22_150802_create_shoppingcart_table', 9);
+(22, '2025_12_22_150802_create_shoppingcart_table', 9),
+(23, '2026_06_27_000000_add_login_attempts_to_users_table', 10);
 
 -- --------------------------------------------------------
 
@@ -500,6 +501,8 @@ CREATE TABLE `users` (
   `mobile` varchar(255) NOT NULL,
   `email_verified_at` timestamp NULL DEFAULT NULL,
   `password` varchar(255) NOT NULL,
+  `login_attempts` tinyint(3) UNSIGNED NOT NULL DEFAULT 0,
+  `locked_until` timestamp NULL DEFAULT NULL,
   `utype` varchar(255) NOT NULL DEFAULT 'USR' COMMENT 'ADM for Admin and USR for User or Customer',
   `remember_token` varchar(100) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
@@ -513,11 +516,11 @@ CREATE TABLE `users` (
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `name`, `email`, `mobile`, `email_verified_at`, `password`, `utype`, `remember_token`, `created_at`, `updated_at`, `alamat`, `kode_distrik`, `nama_distrik`) VALUES
-(1, 'STRGHTAHEAD.CO', 'admin@gmail.com', '08123456789', '2025-12-26 11:23:25', '$2y$12$70NAFKwnZXOmex7U8EwYIuCQiWbkrLqnxc3VZYp7CeThCZKFrIA0O', 'ADM', NULL, '2025-10-19 03:51:19', '2025-12-17 01:44:54', 'Klangkapan II', '31576', 'MARGOLUWIH, SEYEGAN, SLEMAN, DI YOGYAKARTA, 55561'),
-(2, 'Muhammad Asfihan', 'user@gmail.com', '08813754655', '2025-12-26 11:23:28', '$2y$12$lMYirsSiGLKsMUO7Eb/0H.8e0IgOZDIT9bE9xQXVyF2tCUk/B..om', 'USR', NULL, '2025-10-19 03:52:32', '2025-12-26 00:09:51', 'Suryowijayan MJ1/399', '62507', 'KLATEN, KLATEN TENGAH, KLATEN, JAWA TENGAH, 57411'),
-(3, 'Fihan', 'muhammadasfihan15@gmail.com', '08112323232323', '2025-12-26 05:43:31', '$2y$12$NQQ41I1D.Zx7XMXTKifLRurHJLsP8r0fJtrD/QFHDw.z.eqmz872u', 'USR', 'xxGNXH6oeiygmUIxbHJaovCOxGO18OyVmI0Z9xbvlrZYVT42JjHYRFtw59qF', '2025-12-22 07:25:55', '2025-12-26 05:43:31', 'Maguwoharjo No 12345', '31560', 'WEDOMARTANI, NGEMPLAK, SLEMAN, DI YOGYAKARTA, 55584'),
-(7, 'Hans', 'fihan.hanol15@gmail.com', '12342414112', '2025-12-26 05:40:51', '$2y$12$FrhvyByIRiZw3QX02eSafe6tvkTGDF.RPowizsUQeyS3YmaVXFxPi', 'USR', NULL, '2025-12-26 04:59:21', '2025-12-26 05:40:51', 'Jalan sugeng jeroni no 19', '31415', 'PRAWIRODIRJAN, GONDOMANAN, YOGYAKARTA, DI YOGYAKARTA, 55121');
+INSERT INTO `users` (`id`, `name`, `email`, `mobile`, `email_verified_at`, `password`, `login_attempts`, `locked_until`, `utype`, `remember_token`, `created_at`, `updated_at`, `alamat`, `kode_distrik`, `nama_distrik`) VALUES
+(1, 'STRGHTAHEAD.CO', 'admin@gmail.com', '08123456789', '2025-12-26 11:23:25', '$2y$12$70NAFKwnZXOmex7U8EwYIuCQiWbkrLqnxc3VZYp7CeThCZKFrIA0O', 0, NULL, 'ADM', NULL, '2025-10-19 03:51:19', '2025-12-17 01:44:54', 'Klangkapan II', '31576', 'MARGOLUWIH, SEYEGAN, SLEMAN, DI YOGYAKARTA, 55561'),
+(2, 'Muhammad Asfihan', 'user@gmail.com', '08813754655', '2025-12-26 11:23:28', '$2y$12$lMYirsSiGLKsMUO7Eb/0H.8e0IgOZDIT9bE9xQXVyF2tCUk/B..om', 0, NULL, 'USR', NULL, '2025-10-19 03:52:32', '2025-12-26 00:09:51', 'Suryowijayan MJ1/399', '62507', 'KLATEN, KLATEN TENGAH, KLATEN, JAWA TENGAH, 57411'),
+(3, 'Fihan', 'muhammadasfihan15@gmail.com', '08112323232323', '2025-12-26 05:43:31', '$2y$12$NQQ41I1D.Zx7XMXTKifLRurHJLsP8r0fJtrD/QFHDw.z.eqmz872u', 0, NULL, 'USR', 'xxGNXH6oeiygmUIxbHJaovCOxGO18OyVmI0Z9xbvlrZYVT42JjHYRFtw59qF', '2025-12-22 07:25:55', '2025-12-26 05:43:31', 'Maguwoharjo No 12345', '31560', 'WEDOMARTANI, NGEMPLAK, SLEMAN, DI YOGYAKARTA, 55584'),
+(7, 'Hans', 'fihan.hanol15@gmail.com', '12342414112', '2025-12-26 05:40:51', '$2y$12$FrhvyByIRiZw3QX02eSafe6tvkTGDF.RPowizsUQeyS3YmaVXFxPi', 0, NULL, 'USR', NULL, '2025-12-26 04:59:21', '2025-12-26 05:40:51', 'Jalan sugeng jeroni no 19', '31415', 'PRAWIRODIRJAN, GONDOMANAN, YOGYAKARTA, DI YOGYAKARTA, 55121');
 
 --
 -- Indexes for dumped tables
